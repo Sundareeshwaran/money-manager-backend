@@ -38,7 +38,7 @@ export const getTransfers = async (
 
     const skip = (Number(page) - 1) * Number(limit);
 
-    const [transfers, total] = await Promise.all([
+    const [transfers, total, accounts] = await Promise.all([
       Transfer.find(filter)
         .populate("fromAccount", "name type icon color")
         .populate("toAccount", "name type icon color")
@@ -46,10 +46,14 @@ export const getTransfers = async (
         .skip(skip)
         .limit(Number(limit)),
       Transfer.countDocuments(filter),
+      Account.find(),
     ]);
+
+    const totalBalance = accounts.reduce((sum, acc) => sum + acc.balance, 0);
 
     res.json({
       transfers,
+      totalBalance,
       pagination: {
         total,
         page: Number(page),
