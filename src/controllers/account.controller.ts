@@ -108,54 +108,6 @@ export const deleteAccount = async (
   }
 };
 
-// Seed default accounts
-export const seedAccounts = async (
-  _req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
-  try {
-    const defaultAccounts = [
-      {
-        name: "Cash",
-        type: "cash",
-        icon: "Banknote",
-        color: "#10b981",
-        balance: 50000,
-        isDefault: true,
-      },
-      {
-        name: "Bank Account",
-        type: "bank",
-        icon: "Building2",
-        color: "#3b82f6",
-        balance: 50000,
-        isDefault: true,
-      },
-      {
-        name: "Digital Wallet",
-        type: "wallet",
-        icon: "Wallet",
-        color: "#8b5cf6",
-        balance: 50000,
-        isDefault: true,
-      },
-    ];
-
-    for (const acc of defaultAccounts) {
-      await Account.findOneAndUpdate({ name: acc.name }, acc, {
-        upsert: true,
-        new: true,
-      });
-    }
-
-    const accounts = await Account.find().sort({ type: 1 });
-    res.json({ message: "Default accounts seeded", accounts });
-  } catch (error) {
-    next(error);
-  }
-};
-
 // Get account summary
 export const getAccountSummary = async (
   _req: Request,

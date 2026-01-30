@@ -5,7 +5,6 @@ import {
   createCategory,
   updateCategory,
   deleteCategory,
-  seedCategories,
 } from "../controllers/category.controller.js";
 
 const router = Router();
@@ -13,7 +12,6 @@ const router = Router();
 router.get("/", getCategories);
 router.get("/:id", getCategory);
 router.post("/", createCategory);
-router.post("/seed", seedCategories);
 router.put("/:id", updateCategory);
 router.delete("/:id", deleteCategory);
 
