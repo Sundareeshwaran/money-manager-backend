@@ -8,9 +8,21 @@ import transactionRoutes from "./routes/transaction.routes.js";
 import transferRoutes from "./routes/transfer.routes.js";
 import analyticsRoutes from "./routes/analytics.routes.js";
 
+import connectDB from "./config/db.js";
+
 const app: Application = express();
 
 // Middleware
+app.use(async (_req: Request, _res: Response, next: NextFunction) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error);
+    next(error);
+  }
+});
+
 app.use(
   cors({
     origin:
